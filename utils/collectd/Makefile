@@ -263,6 +263,14 @@ define Package/collectd/config
 endef
 
 # common configure args
+# autoreconf generates configure again, without the git repository which
+# version-gen.sh would ask for the version.
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(SED) 's/^DEFAULT_VERSION=.*/DEFAULT_VERSION="$(PKG_VERSION)"/' \
+		$(PKG_BUILD_DIR)/version-gen.sh
+endef
+
 CONFIGURE_ARGS+= \
 	--disable-werror \
 	--enable-daemon \
