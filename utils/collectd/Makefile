@@ -81,6 +81,7 @@ COLLECTD_PLUGINS_DISABLED:= \
 	memcachec \
 	memcached \
 	mic \
+	mmc \
 	monitorus \
 	multimeter \
 	netapp \
